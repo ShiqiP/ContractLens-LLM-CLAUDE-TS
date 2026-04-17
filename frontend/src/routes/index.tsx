@@ -1,14 +1,23 @@
-import { createBrowserRouter } from 'react-router-dom';
-import AuthPage from '../features/auth/components/AuthPage';
-import DashboardPage from '../features/dashboard/components/DashboardPage';
+import { createBrowserRouter, Navigate } from 'react-router-dom';
+import DashboardPage from '@/features/dashboard/DashboardPage/DashboardPage';
+import AnalystPage from '@/features/analyst/AnalystPage/AnalystPage';
+import ProjectsPage from '@/features/projects/ProjectsPage/ProjectsPage';
 
 export const router = createBrowserRouter([
   {
     path: '/',
-    element: <AuthPage />,
+    element: <DashboardPage />,
+  },
+  {
+    path: '/analyst',
+    element: <AnalystPage />,
+  },
+  {
+    path: '/projects',
+    element: <ProjectsPage />,
   },
   {
     path: '/dashboard',
-    element: <DashboardPage />,
+    element: <Navigate to="/" replace />,
   },
 ]);
